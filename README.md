@@ -1,5 +1,7 @@
 # Clean-Room Physical AI & Distributed Systems Portfolio
 
+**Author:** Sabarish Duvvuru (`@ishuru` · https://github.com/ishuru)
+
 Six self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, C11 embedded BLE protocol safety + WireGuard-in-Durable-Object routing, TLA+ system loops, and fail-closed Vision-to-PLC robotic interlocks.
 
 ## Projects
