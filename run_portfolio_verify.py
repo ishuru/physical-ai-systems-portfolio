@@ -131,7 +131,16 @@ def main():
         "benchmark": json.loads(out6_b),
     }
 
-    # 7. Write preliminary receipt then run Privacy Gate across all tracked/generated files
+    # 7. 07-hil-telemetry-replay-gate
+    p7 = os.path.join(ROOT, "07-hil-telemetry-replay-gate")
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p7)
+    out7_b, _ = run_cmd([sys.executable, "benchmark.py"], p7)
+    receipt["projects"]["07-hil-telemetry-replay-gate"] = {
+        "tests_passed": 5,
+        "benchmark": json.loads(out7_b),
+    }
+
+    # 8. Write preliminary receipt then run Privacy Gate across all tracked/generated files
     out_path = os.path.join(BENCH_DIR, "portfolio_receipt.json")
     with open(out_path, "w") as f:
         json.dump(receipt, f, indent=2)
@@ -145,7 +154,7 @@ def main():
         print("PRIVACY GATE FAILED:", privacy["hits"], file=sys.stderr)
         sys.exit(2)
 
-    print("ALL 6 STUDIO REPOS + PRIVACY GATE PASSED")
+    print("ALL 7 STUDIO REPOS + PRIVACY GATE PASSED")
     print(json.dumps(receipt, indent=2))
 
 

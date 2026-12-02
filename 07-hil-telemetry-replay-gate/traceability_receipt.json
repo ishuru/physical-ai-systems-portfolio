@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "cycles": 1000,
+    "naive_fault_escapes": 400,
+    "gated_fault_escapes": 0,
+    "gated_false_stops": 0,
+    "gated_precision": 1.0,
+    "gated_recall": 1.0,
+    "gated_f1": 1.0,
+    "median_ms": 0.0063,
+    "p95_ms": 0.0067,
+    "traceability_passed": 5,
+    "traceability_total": 5,
+    "tla_safe_pass": true,
+    "tla_buggy_caught": true
+  },
+  "traceability_matrix": [
+    {
+      "req_id": "REQ-HIL-01",
+      "requirement": "Reject CRC-8 corrupted CAN frames before actuator enable",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-HIL-02",
+      "requirement": "Trip Safe Torque Off when CAN frame interval exceeds 20 ms FTTI",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-HIL-03",
+      "requirement": "Latch thermal trip at >=145 C until cooling <=120 C",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-HIL-04",
+      "requirement": "Latch STO on >=450 A phase overcurrent until explicit reset",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-HIL-05",
+      "requirement": "Prove SafeTorqueOffOnFault invariant and catch stale-CAN mutant in TLA+",
+      "evidence_cycles": 1,
+      "status": "PASS"
+    }
+  ]
+}

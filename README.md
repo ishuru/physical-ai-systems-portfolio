@@ -2,7 +2,7 @@
 
 **Author:** Sabarish Duvvuru (`@ishuru` · https://github.com/ishuru)
 
-Six self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, C11 embedded BLE protocol safety + WireGuard-in-Durable-Object routing, TLA+ system loops, and fail-closed Vision-to-PLC robotic interlocks.
+Seven self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, C11 embedded BLE protocol safety + WireGuard-in-Durable-Object routing, TLA+ system loops, fail-closed Vision-to-PLC robotic interlocks, and EV inverter CAN/DBC HIL telemetry replay.
 
 ## Projects
 
@@ -12,8 +12,9 @@ Six self-contained, zero-confidentiality reference implementations demonstrating
 4. **`04-edge-ble-tailnet-bridge/`** (C11 `clang -Werror` + Node ESM) – Guarded BLE binary protocol (`CRC-16/CCITT`, clamped gains, `"RST1"`-gated destructive reset) + Tailscale identity-enforcing Cloudflare Durable Object router reference.
 5. **`05-tla-systems-studio/`** (Official TLA+ TLC 2.19) – Verified state machines (`AgentRouterLoop`, `SdlcSixPhaseLoop`, `VlmDrawingGateLoop`) plus planted `AgentRouterBuggy` mutant counterexample at depth 2.
 6. **`06-robotic-vision-plc-interlock/`** (Python 3 + TLA+ TLC 2.19) – Fail-closed Vision-to-PLC robotic cell safety controller (`0` collisions vs `400` naive escapes across 500 synthetic cycles, `<10-mo` capex payback) with `ZeroCollision` TLA+ proof and buggy-mutant detection.
+7. **`07-hil-telemetry-replay-gate/`** (Python 3 + TLA+ TLC 2.19 + Docker) – EV inverter CAN/DBC (`0x100`/`0x101`) HIL telemetry replay, CRC-8 + `<= 20 ms` FTTI stale-CAN watchdog, thermal hysteresis, overcurrent latch, FAT/SAT traceability matrix, and `SafeTorqueOffOnFault` TLA+ proof (`0` gated fault escapes vs naive escapes across 1,000 cycles).
 
-## Verify All 6 Flagships + Privacy Gate + SLA Gate
+## Verify All 7 Flagships + Privacy Gate + SLA Gate
 
 ```bash
 make all
