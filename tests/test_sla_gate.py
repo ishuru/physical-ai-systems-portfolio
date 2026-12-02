@@ -53,6 +53,13 @@ class TestSlaGate(unittest.TestCase):
         self.assertFalse(verdict["sla_pass"])
         self.assertTrue(any("05.buggy_counterexample_caught" in msg for msg in verdict["failures"]))
 
+    def test_studio_06_collision_escape_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["06-robotic-vision-plc-interlock"]["benchmark"]["interlock_collision_escapes"] = 1
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("06.interlock_collision_escapes" in msg for msg in verdict["failures"]))
+
 
 if __name__ == "__main__":
     unittest.main()

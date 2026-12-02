@@ -85,6 +85,19 @@ def evaluate_sla(receipt: dict) -> dict:
         f"got {t5.get('buggy_counterexample_caught')}",
     )
 
+    p6 = projects.get("06-robotic-vision-plc-interlock", {})
+    b6 = p6.get("benchmark", {})
+    check("06.tests_passed", p6.get("tests_passed", 0) >= 4, f"got {p6.get('tests_passed')}")
+    check("06.interlock_collision_escapes", b6.get("interlock_collision_escapes") == 0, f"got {b6.get('interlock_collision_escapes')}")
+    check("06.naive_collision_escapes", (b6.get("naive_collision_escapes") or 0) > 0, f"got {b6.get('naive_collision_escapes')}")
+    check("06.tla_safe_pass", b6.get("tla_safe_pass") is True, f"got {b6.get('tla_safe_pass')}")
+    check("06.tla_buggy_caught", b6.get("tla_buggy_caught") is True, f"got {b6.get('tla_buggy_caught')}")
+    check(
+        "06.p95_ms",
+        isinstance(b6.get("p95_ms"), (int, float)) and b6["p95_ms"] < 5.0,
+        f"got {b6.get('p95_ms')}",
+    )
+
     priv = receipt.get("privacy_gate", {})
     hits = priv.get("hits", ["missing"])
     check("privacy.clean", priv.get("clean") is True and len(hits) == 0, f"clean={priv.get('clean')} hits={hits}")

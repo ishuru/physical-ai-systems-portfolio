@@ -1,18 +1,20 @@
 # Clean-Room Physical AI & Distributed Systems Portfolio
 
-Four self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, and C11 embedded BLE protocol safety + WireGuard-in-Durable-Object routing.
+Six self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, C11 embedded BLE protocol safety + WireGuard-in-Durable-Object routing, TLA+ system loops, and fail-closed Vision-to-PLC robotic interlocks.
 
 ## Projects
 
-1. **`01-drawing-vlm-gate/`** (Python 3, PIL, NumPy) — Layout-agnostic `box_2d` grounding, aspect-preserving `1800px` letterbox cropping, regex/tolerance validation, and programmatic BOM-vs-balloon reconciliation gate.
-2. **`02-glmq-s1d-edge/`** (Pure Rust `std` Cargo Workspace) — Zero-dependency quota-paced multi-agent job router with strict local privacy fencing + thermal hysteresis, paired with a single-inference-at-a-time loopback HTTP daemon (`s1d-loopback`).
-3. **`03-formal-agent-gate/`** (Python 3, `z3-solver`, Lean 4) — Formal `unsat` proofs for 7 routing/safety invariants, `2/2` planted-bug mutant detection (`sat`), `144/144` Lean 4 decision-table parity (`TABLE_SHA256`), and a `480`-fixture stratified hill-climb harness.
-4. **`04-edge-ble-tailnet-bridge/`** (C11 `clang -Werror` + Node ESM) — Guarded BLE binary protocol (`CRC-16/CCITT`, clamped gains, `"RST1"`-gated destructive reset) + Tailscale identity-enforcing Cloudflare Durable Object router reference.
+1. **`01-drawing-vlm-gate/`** (Python 3, PIL, NumPy) – Layout-agnostic `box_2d` grounding, aspect-preserving `1800px` letterbox cropping, regex/tolerance validation, and programmatic BOM-vs-balloon reconciliation gate (`23.33% -> 0.0%` escapes).
+2. **`02-glmq-s1d-edge/`** (Pure Rust `std` Cargo Workspace) – Zero-dependency quota-paced multi-agent job router with strict local privacy fencing + thermal hysteresis, paired with a single-inference-at-a-time loopback HTTP daemon (`s1d-loopback`).
+3. **`03-formal-agent-gate/`** (Python 3, `z3-solver`, Lean 4) – Formal `unsat` proofs for 7 routing/safety invariants, `2/2` planted-bug mutant detection (`sat`), `144/144` Lean 4 decision-table parity (`TABLE_SHA256`), and a `480`-fixture stratified hill-climb harness.
+4. **`04-edge-ble-tailnet-bridge/`** (C11 `clang -Werror` + Node ESM) – Guarded BLE binary protocol (`CRC-16/CCITT`, clamped gains, `"RST1"`-gated destructive reset) + Tailscale identity-enforcing Cloudflare Durable Object router reference.
+5. **`05-tla-systems-studio/`** (Official TLA+ TLC 2.19) – Verified state machines (`AgentRouterLoop`, `SdlcSixPhaseLoop`, `VlmDrawingGateLoop`) plus planted `AgentRouterBuggy` mutant counterexample at depth 2.
+6. **`06-robotic-vision-plc-interlock/`** (Python 3 + TLA+ TLC 2.19) – Fail-closed Vision-to-PLC robotic cell safety controller (`0` collisions vs `400` naive escapes across 500 synthetic cycles, `<10-mo` capex payback) with `ZeroCollision` TLA+ proof and buggy-mutant detection.
 
-## Verify All 4 Flagships + Privacy Gate
+## Verify All 6 Flagships + Privacy Gate + SLA Gate
 
 ```bash
-python3 run_portfolio_verify.py
+make all
 ```
 
 Outputs verified benchmarks and SHA-256 receipts to `benchmarks/portfolio_receipt.json`.
