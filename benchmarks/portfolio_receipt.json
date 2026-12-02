@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T13:41:31Z",
+  "generated_at_utc": "2026-12-02T13:47:20Z",
   "projects": {
     "01-drawing-vlm-gate": {
       "tests_passed": 3,
@@ -11,8 +11,8 @@
         "gated_escape_pct": 0.0,
         "auto_pass_count": 45,
         "human_verify_count": 15,
-        "median_ms": 72.44,
-        "p95_ms": 74.93
+        "median_ms": 72.89,
+        "p95_ms": 74.16
       }
     },
     "02-glmq-s1d-edge": {
@@ -20,9 +20,9 @@
       "benchmark": {
         "jobs_per_batch": 10000,
         "assigned": 10000,
-        "median_us": 1061,
-        "p95_us": 1307,
-        "jobs_per_sec": 9425071,
+        "median_us": 732,
+        "p95_us": 1072,
+        "jobs_per_sec": 13661202,
         "privacy_leaks": 0,
         "thermal_breaches": 0
       }
@@ -93,7 +93,7 @@
             "unsat_invariants": 7,
             "mutants_caught": 2,
             "lean_parity": 144,
-            "holdout_p95_us": 0.29,
+            "holdout_p95_us": 0.25,
             "all_5_floors_pass": true
           },
           {
@@ -104,7 +104,7 @@
             "unsat_invariants": 7,
             "mutants_caught": 2,
             "lean_parity": 144,
-            "holdout_p95_us": 0.25,
+            "holdout_p95_us": 0.33,
             "all_5_floors_pass": true
           }
         ]
@@ -114,16 +114,80 @@
       "c11_benchmark": {
         "c11_tests_passed": 6,
         "frames_benchmarked": 100000,
-        "median_ns_per_frame": 56.0,
-        "p95_ns_per_frame": 56.0
+        "median_ns_per_frame": 49.0,
+        "p95_ns_per_frame": 52.0
       },
       "tailnet_router": {
         "tailnet_router_tests_passed": 4
       }
+    },
+    "05-tla-systems-studio": {
+      "tests_passed": 2,
+      "tla": {
+        "specs_total": 3,
+        "specs_passed": 3,
+        "buggy_counterexample_caught": true,
+        "buggy_result": {
+          "spec": "AgentRouterBuggy",
+          "exit_code": 12,
+          "passed": false,
+          "states_generated": 4,
+          "distinct_states": 4,
+          "depth": 2,
+          "violated_invariant": "PrivacyFence",
+          "runtime_ms": 617.2
+        },
+        "specs": [
+          {
+            "spec": "AgentRouterLoop",
+            "exit_code": 0,
+            "passed": true,
+            "states_generated": 55,
+            "distinct_states": 38,
+            "depth": 9,
+            "violated_invariant": null,
+            "runtime_ms": 630.5,
+            "invariants_checked": [
+              "TypeOK",
+              "PrivacyFence",
+              "ThermalCeiling"
+            ]
+          },
+          {
+            "spec": "SdlcSixPhaseLoop",
+            "exit_code": 0,
+            "passed": true,
+            "states_generated": 18,
+            "distinct_states": 12,
+            "depth": 9,
+            "violated_invariant": null,
+            "runtime_ms": 665.3,
+            "invariants_checked": [
+              "NoShipWithoutVerify",
+              "NoShipWithoutApprove",
+              "CrossModelReview",
+              "PrivacyCleanAtShip"
+            ]
+          },
+          {
+            "spec": "VlmDrawingGateLoop",
+            "exit_code": 0,
+            "passed": true,
+            "states_generated": 60,
+            "distinct_states": 40,
+            "depth": 5,
+            "violated_invariant": null,
+            "runtime_ms": 666.6,
+            "invariants_checked": [
+              "ZeroSilentEscapes"
+            ]
+          }
+        ]
+      }
     }
   },
   "privacy_gate": {
-    "scanned_files": 40,
+    "scanned_files": 51,
     "hits": [],
     "clean": true
   }

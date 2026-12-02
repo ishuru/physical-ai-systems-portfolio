@@ -112,7 +112,17 @@ def main():
         "tailnet_router": n_metrics,
     }
 
-    # 5. Write preliminary receipt then run Privacy Gate across all tracked/generated files
+    # 5. 05-tla-systems-studio
+    p5 = os.path.join(ROOT, "05-tla-systems-studio")
+    run_cmd([sys.executable, "-m", "unittest", "tests/test_tla_studio.py", "-v"], p5)
+    out5_t, _ = run_cmd([sys.executable, "verify_tla.py"], p5)
+    t5 = json.loads(out5_t)
+    receipt["projects"]["05-tla-systems-studio"] = {
+        "tests_passed": 2,
+        "tla": t5,
+    }
+
+    # 6. Write preliminary receipt then run Privacy Gate across all tracked/generated files
     out_path = os.path.join(BENCH_DIR, "portfolio_receipt.json")
     with open(out_path, "w") as f:
         json.dump(receipt, f, indent=2)
@@ -126,7 +136,7 @@ def main():
         print("PRIVACY GATE FAILED:", privacy["hits"], file=sys.stderr)
         sys.exit(2)
 
-    print("ALL 4 FLAGSHIPS + PRIVACY GATE PASSED")
+    print("ALL 5 STUDIO REPOS + PRIVACY GATE PASSED")
     print(json.dumps(receipt, indent=2))
 
 

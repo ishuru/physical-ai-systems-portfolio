@@ -75,6 +75,16 @@ def evaluate_sla(receipt: dict) -> dict:
         f"got {n4.get('tailnet_router_tests_passed')}",
     )
 
+    p5 = projects.get("05-tla-systems-studio", {})
+    t5 = p5.get("tla", {})
+    check("05.tests_passed", p5.get("tests_passed", 0) >= 2, f"got {p5.get('tests_passed')}")
+    check("05.specs_passed", t5.get("specs_passed") == 3, f"got {t5.get('specs_passed')}")
+    check(
+        "05.buggy_counterexample_caught",
+        t5.get("buggy_counterexample_caught") is True,
+        f"got {t5.get('buggy_counterexample_caught')}",
+    )
+
     priv = receipt.get("privacy_gate", {})
     hits = priv.get("hits", ["missing"])
     check("privacy.clean", priv.get("clean") is True and len(hits) == 0, f"clean={priv.get('clean')} hits={hits}")

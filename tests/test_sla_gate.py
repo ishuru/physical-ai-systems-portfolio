@@ -46,6 +46,13 @@ class TestSlaGate(unittest.TestCase):
         self.assertFalse(verdict["sla_pass"])
         self.assertTrue(any("02.jobs_per_sec" in msg for msg in verdict["failures"]))
 
+    def test_tla_missed_bug_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["05-tla-systems-studio"]["tla"]["buggy_counterexample_caught"] = False
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("05.buggy_counterexample_caught" in msg for msg in verdict["failures"]))
+
 
 if __name__ == "__main__":
     unittest.main()
