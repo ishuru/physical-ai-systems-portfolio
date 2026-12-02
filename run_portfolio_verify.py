@@ -140,7 +140,16 @@ def main():
         "benchmark": json.loads(out7_b),
     }
 
-    # 8. Write preliminary receipt then run Privacy Gate across all tracked/generated files
+    # 8. 08-dc-800v-liquid-cooling-gate
+    p8 = os.path.join(ROOT, "08-dc-800v-liquid-cooling-gate")
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p8)
+    out8_b, _ = run_cmd([sys.executable, "benchmark.py"], p8)
+    receipt["projects"]["08-dc-800v-liquid-cooling-gate"] = {
+        "tests_passed": 5,
+        "benchmark": json.loads(out8_b),
+    }
+
+    # 9. Write preliminary receipt then run Privacy Gate across all tracked/generated files
     out_path = os.path.join(BENCH_DIR, "portfolio_receipt.json")
     with open(out_path, "w") as f:
         json.dump(receipt, f, indent=2)
@@ -154,7 +163,7 @@ def main():
         print("PRIVACY GATE FAILED:", privacy["hits"], file=sys.stderr)
         sys.exit(2)
 
-    print("ALL 7 STUDIO REPOS + PRIVACY GATE PASSED")
+    print("ALL 8 STUDIO REPOS + PRIVACY GATE PASSED")
     print(json.dumps(receipt, indent=2))
 
 

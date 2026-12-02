@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "cycles": 1000,
+    "naive_fault_escapes": 800,
+    "gated_fault_escapes": 0,
+    "gated_false_stops": 0,
+    "gated_precision": 1.0,
+    "gated_recall": 1.0,
+    "gated_f1": 1.0,
+    "median_ms": 0.0005,
+    "p95_ms": 0.0006,
+    "traceability_passed": 5,
+    "traceability_total": 5,
+    "tla_safe_pass": true,
+    "tla_buggy_caught": true
+  },
+  "traceability_matrix": [
+    {
+      "req_id": "REQ-CDU-01",
+      "requirement": "Latch 800V contactor open immediately on dielectric/water-glycol leak",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-CDU-02",
+      "requirement": "Trip power delivery on CDU flow loss below 85 L/min or junction >= 85 C",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-CDU-03",
+      "requirement": "Trip power delivery when manifold pressure drop exceeds 180 kPa clog bound",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-CDU-04",
+      "requirement": "Latch 800V DC bus off outside 740-840 V operating window",
+      "evidence_cycles": 200,
+      "status": "PASS"
+    },
+    {
+      "req_id": "REQ-CDU-05",
+      "requirement": "Prove SafePowerDelivery invariant and catch leak-bypass mutant in TLA+",
+      "evidence_cycles": 1,
+      "status": "PASS"
+    }
+  ]
+}
