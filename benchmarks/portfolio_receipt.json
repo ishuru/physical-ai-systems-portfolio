@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T14:54:28Z",
+  "generated_at_utc": "2026-12-02T15:09:19Z",
   "projects": {
     "01-drawing-vlm-gate": {
       "tests_passed": 3,
@@ -11,8 +11,8 @@
         "gated_escape_pct": 0.0,
         "auto_pass_count": 45,
         "human_verify_count": 15,
-        "median_ms": 75.04,
-        "p95_ms": 77.18
+        "median_ms": 74.32,
+        "p95_ms": 81.53
       }
     },
     "02-glmq-s1d-edge": {
@@ -20,9 +20,9 @@
       "benchmark": {
         "jobs_per_batch": 10000,
         "assigned": 10000,
-        "median_us": 540,
-        "p95_us": 1642,
-        "jobs_per_sec": 18518519,
+        "median_us": 1078,
+        "p95_us": 1409,
+        "jobs_per_sec": 9276438,
         "privacy_leaks": 0,
         "thermal_breaches": 0
       }
@@ -71,7 +71,7 @@
             "unsat_invariants": 5,
             "mutants_caught": 2,
             "lean_parity": 144,
-            "holdout_p95_us": 0.29,
+            "holdout_p95_us": 0.33,
             "all_5_floors_pass": false
           },
           {
@@ -93,7 +93,7 @@
             "unsat_invariants": 7,
             "mutants_caught": 2,
             "lean_parity": 144,
-            "holdout_p95_us": 0.25,
+            "holdout_p95_us": 0.29,
             "all_5_floors_pass": true
           },
           {
@@ -104,7 +104,7 @@
             "unsat_invariants": 7,
             "mutants_caught": 2,
             "lean_parity": 144,
-            "holdout_p95_us": 0.29,
+            "holdout_p95_us": 0.37,
             "all_5_floors_pass": true
           }
         ]
@@ -114,8 +114,8 @@
       "c11_benchmark": {
         "c11_tests_passed": 6,
         "frames_benchmarked": 100000,
-        "median_ns_per_frame": 41.0,
-        "p95_ns_per_frame": 58.0
+        "median_ns_per_frame": 43.0,
+        "p95_ns_per_frame": 44.0
       },
       "tailnet_router": {
         "tailnet_router_tests_passed": 4
@@ -135,7 +135,7 @@
           "distinct_states": 4,
           "depth": 2,
           "violated_invariant": "PrivacyFence",
-          "runtime_ms": 600.3
+          "runtime_ms": 631.2
         },
         "specs": [
           {
@@ -146,7 +146,7 @@
             "distinct_states": 38,
             "depth": 9,
             "violated_invariant": null,
-            "runtime_ms": 595.8,
+            "runtime_ms": 605.1,
             "invariants_checked": [
               "TypeOK",
               "PrivacyFence",
@@ -161,7 +161,7 @@
             "distinct_states": 12,
             "depth": 9,
             "violated_invariant": null,
-            "runtime_ms": 626.0,
+            "runtime_ms": 625.1,
             "invariants_checked": [
               "NoShipWithoutVerify",
               "NoShipWithoutApprove",
@@ -177,7 +177,7 @@
             "distinct_states": 40,
             "depth": 5,
             "violated_invariant": null,
-            "runtime_ms": 605.8,
+            "runtime_ms": 628.0,
             "invariants_checked": [
               "ZeroSilentEscapes"
             ]
