@@ -1,4 +1,4 @@
-"""Unified verification, benchmarking, and clean-room privacy gate for sabbu-portfolio."""
+"""Unified verification, benchmarking, and clean-room privacy gate for clean-room flagship portfolio."""
 
 import json
 import os
