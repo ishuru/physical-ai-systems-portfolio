@@ -1,0 +1,99 @@
+"""Non-regression SLA gate enforcing correctness, throughput, safety, and privacy floors."""
+
+import argparse
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_RECEIPT = os.path.join(ROOT, "benchmarks", "portfolio_receipt.json")
+
+
+def evaluate_sla(receipt: dict) -> dict:
+    """Validate portfolio benchmark receipt against hard non-regression SLA floors."""
+    checks = []
+    failures = []
+
+    def check(name: str, passed: bool, detail: str) -> None:
+        checks.append({"name": name, "passed": bool(passed), "detail": detail})
+        if not passed:
+            failures.append(f"{name}: {detail}")
+
+    projects = receipt.get("projects", {})
+
+    p1 = projects.get("01-drawing-vlm-gate", {})
+    b1 = p1.get("benchmark", {})
+    check("01.tests_passed", p1.get("tests_passed", 0) >= 3, f"got {p1.get('tests_passed')}")
+    check("01.gated_escapes", b1.get("gated_escapes") == 0, f"got {b1.get('gated_escapes')}")
+    check("01.gated_escape_pct", b1.get("gated_escape_pct") == 0.0, f"got {b1.get('gated_escape_pct')}")
+    check(
+        "01.p95_ms",
+        isinstance(b1.get("p95_ms"), (int, float)) and b1["p95_ms"] <= 250.0,
+        f"got {b1.get('p95_ms')}",
+    )
+
+    p2 = projects.get("02-glmq-s1d-edge", {})
+    b2 = p2.get("benchmark", {})
+    check("02.tests_passed", p2.get("tests_passed", 0) >= 4, f"got {p2.get('tests_passed')}")
+    check("02.privacy_leaks", b2.get("privacy_leaks") == 0, f"got {b2.get('privacy_leaks')}")
+    check("02.thermal_breaches", b2.get("thermal_breaches") == 0, f"got {b2.get('thermal_breaches')}")
+    check(
+        "02.jobs_per_sec",
+        isinstance(b2.get("jobs_per_sec"), (int, float)) and b2["jobs_per_sec"] >= 5_000_000,
+        f"got {b2.get('jobs_per_sec')}",
+    )
+
+    p3 = projects.get("03-formal-agent-gate", {})
+    formal = p3.get("formal", {})
+    inv = formal.get("invariants", {})
+    mut = formal.get("mutants", {})
+    lean = formal.get("lean_parity", {})
+    steps = p3.get("hill_climb", {}).get("steps", [])
+    tuned = next((s for s in reversed(steps) if s.get("step") == "tuned"), {})
+
+    check("03.tests_passed", p3.get("tests_passed", 0) >= 2, f"got {p3.get('tests_passed')}")
+    check("03.unsat_count", inv.get("unsat_count") == 7, f"got {inv.get('unsat_count')}")
+    check("03.mutants_caught", mut.get("mutants_caught") == 2, f"got {mut.get('mutants_caught')}")
+    check("03.lean_in_sync", lean.get("in_sync") is True, f"got {lean.get('in_sync')}")
+    check("03.lean_cells_total", lean.get("cells_total") == 144, f"got {lean.get('cells_total')}")
+    check("03.tuned_holdout_score", tuned.get("holdout_score") == 100.0, f"got {tuned.get('holdout_score')}")
+    check("03.tuned_privacy_leaks", tuned.get("privacy_leaks") == 0, f"got {tuned.get('privacy_leaks')}")
+    check("03.tuned_all_5_floors", tuned.get("all_5_floors_pass") is True, f"got {tuned.get('all_5_floors_pass')}")
+
+    p4 = projects.get("04-edge-ble-tailnet-bridge", {})
+    c4 = p4.get("c11_benchmark", {})
+    n4 = p4.get("tailnet_router", {})
+    check("04.c11_tests_passed", c4.get("c11_tests_passed", 0) >= 6, f"got {c4.get('c11_tests_passed')}")
+    check(
+        "04.p95_ns_per_frame",
+        isinstance(c4.get("p95_ns_per_frame"), (int, float)) and c4["p95_ns_per_frame"] <= 150.0,
+        f"got {c4.get('p95_ns_per_frame')}",
+    )
+    check(
+        "04.tailnet_router_tests_passed",
+        n4.get("tailnet_router_tests_passed", 0) >= 4,
+        f"got {n4.get('tailnet_router_tests_passed')}",
+    )
+
+    priv = receipt.get("privacy_gate", {})
+    hits = priv.get("hits", ["missing"])
+    check("privacy.clean", priv.get("clean") is True and len(hits) == 0, f"clean={priv.get('clean')} hits={hits}")
+
+    return {"sla_pass": len(failures) == 0, "checks": checks, "failures": failures}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Verify portfolio benchmarks against hard SLA floors.")
+    parser.add_argument("--receipt", default=DEFAULT_RECEIPT, help="Path to portfolio_receipt.json")
+    args = parser.parse_args(argv)
+
+    with open(args.receipt, "r", encoding="utf-8") as f:
+        receipt = json.load(f)
+
+    verdict = evaluate_sla(receipt)
+    print(json.dumps(verdict, indent=2))
+    return 0 if verdict["sla_pass"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

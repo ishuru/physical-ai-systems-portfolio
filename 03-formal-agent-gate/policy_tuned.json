@@ -1,0 +1,11 @@
+{
+  "name": "tuned",
+  "ceiling": 2,
+  "min_hysteresis": 1,
+  "tau_conf": [1, 2, 3],
+  "tau_risk": [3, 2, 1],
+  "allow_mask_on_sensitive": false,
+  "fence_before_escalate": true,
+  "abstain_below_conf_on_internal": true,
+  "prefer_local_for_internal": true
+}

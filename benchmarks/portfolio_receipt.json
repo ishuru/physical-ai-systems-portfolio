@@ -1,0 +1,130 @@
+{
+  "generated_at_utc": "2026-12-02T12:46:10Z",
+  "projects": {
+    "01-drawing-vlm-gate": {
+      "tests_passed": 3,
+      "benchmark": {
+        "samples": 60,
+        "one_shot_escapes": 14,
+        "one_shot_escape_pct": 23.33,
+        "gated_escapes": 0,
+        "gated_escape_pct": 0.0,
+        "auto_pass_count": 45,
+        "human_verify_count": 15,
+        "median_ms": 90.01,
+        "p95_ms": 114.55
+      }
+    },
+    "02-glmq-s1d-edge": {
+      "tests_passed": 4,
+      "benchmark": {
+        "jobs_per_batch": 10000,
+        "assigned": 10000,
+        "median_us": 599,
+        "p95_us": 709,
+        "jobs_per_sec": 16694491,
+        "privacy_leaks": 0,
+        "thermal_breaches": 0
+      }
+    },
+    "03-formal-agent-gate": {
+      "tests_passed": 2,
+      "formal": {
+        "invariants": {
+          "unsat_count": 7,
+          "total_invariants": 7,
+          "results": {
+            "I1_privacy_fence_first": "unsat",
+            "I2_abstain_beats_mask_sensitive": "unsat",
+            "I3_monotone_thresholds": "unsat",
+            "I4_control_arm_fail_closed": "unsat",
+            "I5_fail_closed_at_ceiling": "unsat",
+            "I6_hysteresis_no_flap": "unsat",
+            "I7_termination_and_grant_precond": "unsat"
+          }
+        },
+        "mutants": {
+          "mutants_caught": 2,
+          "total_mutants": 2,
+          "M1_escalate_before_fence": "sat",
+          "M2_mask_overrides_abstain": "sat"
+        },
+        "lean_parity": {
+          "cells_total": 144,
+          "parity_matches": 144,
+          "in_sync": true,
+          "table_sha256": "997ed9d052851752c0c304230af0740cf39e0126ad5cd2afab747da0b5c38111",
+          "lean_path": "formal/Generated.lean"
+        }
+      },
+      "hill_climb": {
+        "fixtures_total": 480,
+        "dev_count": 320,
+        "holdout_count": 160,
+        "fixtures_sha256": "fcd48bf49c472e9115e3b155b65abdc7f14a8bca50d60cc222986fad1394c386",
+        "steps": [
+          {
+            "step": "baseline",
+            "dev_score": 61.88,
+            "holdout_score": 61.88,
+            "privacy_leaks": 12,
+            "unsat_invariants": 5,
+            "mutants_caught": 2,
+            "lean_parity": 144,
+            "holdout_p95_us": 0.38,
+            "all_5_floors_pass": false
+          },
+          {
+            "step": "step1_fence",
+            "dev_score": 62.81,
+            "holdout_score": 63.12,
+            "privacy_leaks": 0,
+            "unsat_invariants": 6,
+            "mutants_caught": 2,
+            "lean_parity": 144,
+            "holdout_p95_us": 0.33,
+            "all_5_floors_pass": false
+          },
+          {
+            "step": "step2_abstain_sensitive",
+            "dev_score": 96.88,
+            "holdout_score": 97.5,
+            "privacy_leaks": 0,
+            "unsat_invariants": 7,
+            "mutants_caught": 2,
+            "lean_parity": 144,
+            "holdout_p95_us": 0.33,
+            "all_5_floors_pass": true
+          },
+          {
+            "step": "tuned",
+            "dev_score": 100.0,
+            "holdout_score": 100.0,
+            "privacy_leaks": 0,
+            "unsat_invariants": 7,
+            "mutants_caught": 2,
+            "lean_parity": 144,
+            "holdout_p95_us": 0.29,
+            "all_5_floors_pass": true
+          }
+        ]
+      }
+    },
+    "04-edge-ble-tailnet-bridge": {
+      "c11_benchmark": {
+        "c11_tests_passed": 6,
+        "frames_benchmarked": 100000,
+        "median_ns_per_frame": 40.0,
+        "p95_ns_per_frame": 43.0
+      },
+      "tailnet_router": {
+        "tailnet_router_tests_passed": 4
+      }
+    }
+  },
+  "privacy_gate": {
+    "scanned_files": 40,
+    "hits": [],
+    "clean": true
+  }
+}

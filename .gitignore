@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+target/
+build/
+*.o
+*.out
+.DS_Store
+benchmarks/*.tmp

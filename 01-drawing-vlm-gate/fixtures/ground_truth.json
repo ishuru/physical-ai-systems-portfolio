@@ -1,0 +1,267 @@
+{
+  "plate_01_bearing_housing": {
+    "plate_id": "plate_01_bearing_housing",
+    "filename": "plate_01_bearing_housing.png",
+    "title_block": {
+      "part_number": "ME-40120-A",
+      "revision": "B",
+      "material": "AL-6061-T6",
+      "units": "mm"
+    },
+    "bom_rows": [
+      {
+        "balloon_id": 1,
+        "part_number": "ME-40120-A",
+        "qty": 1,
+        "desc": "HOUSING MAIN"
+      },
+      {
+        "balloon_id": 2,
+        "part_number": "BR-20410",
+        "qty": 2,
+        "desc": "BALL BEARING"
+      },
+      {
+        "balloon_id": 3,
+        "part_number": "SH-10085-B",
+        "qty": 4,
+        "desc": "SOCKET CAP SCREW"
+      },
+      {
+        "balloon_id": 4,
+        "part_number": "GS-30012",
+        "qty": 1,
+        "desc": "END CAP SEAL"
+      }
+    ],
+    "balloons": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tolerances": [
+      {
+        "label": "bore_dia",
+        "tolerance": "\u00b10.02 mm"
+      },
+      {
+        "label": "flange_flat",
+        "tolerance": "\u00b10.05 mm"
+      },
+      {
+        "label": "chamfer_ang",
+        "tolerance": "\u00b10.5 deg"
+      }
+    ],
+    "image_size": [
+      2400,
+      1600
+    ],
+    "regions": {
+      "balloon_view": [
+        56,
+        33,
+        675,
+        604
+      ],
+      "general_notes": [
+        700,
+        33,
+        950,
+        500
+      ],
+      "bom_table": [
+        56,
+        625,
+        475,
+        975
+      ],
+      "title_block": [
+        738,
+        625,
+        950,
+        975
+      ]
+    }
+  },
+  "plate_02_mounting_bracket": {
+    "plate_id": "plate_02_mounting_bracket",
+    "filename": "plate_02_mounting_bracket.png",
+    "title_block": {
+      "part_number": "BK-88210-C",
+      "revision": "C",
+      "material": "STEEL-4140",
+      "units": "mm"
+    },
+    "bom_rows": [
+      {
+        "balloon_id": 1,
+        "part_number": "BK-88210-C",
+        "qty": 1,
+        "desc": "BRACKET WELDMENT"
+      },
+      {
+        "balloon_id": 2,
+        "part_number": "PN-51002",
+        "qty": 2,
+        "desc": "DOWEL PIN 8MM"
+      },
+      {
+        "balloon_id": 3,
+        "part_number": "WT-90411-A",
+        "qty": 6,
+        "desc": "LOCK WASHER M8"
+      },
+      {
+        "balloon_id": 4,
+        "part_number": "NT-33020",
+        "qty": 6,
+        "desc": "HEX NUT M8"
+      },
+      {
+        "balloon_id": 5,
+        "part_number": "SP-77104",
+        "qty": 2,
+        "desc": "ISOLATOR BUSHING"
+      }
+    ],
+    "balloons": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tolerances": [
+      {
+        "label": "pin_true_pos",
+        "tolerance": "\u00b10.03 mm"
+      },
+      {
+        "label": "slot_width",
+        "tolerance": "\u00b10.10 mm"
+      },
+      {
+        "label": "bend_angle",
+        "tolerance": "\u00b11.0 deg"
+      }
+    ],
+    "image_size": [
+      2400,
+      1600
+    ],
+    "regions": {
+      "balloon_view": [
+        56,
+        33,
+        675,
+        604
+      ],
+      "general_notes": [
+        700,
+        33,
+        950,
+        500
+      ],
+      "bom_table": [
+        56,
+        625,
+        475,
+        975
+      ],
+      "title_block": [
+        738,
+        625,
+        950,
+        975
+      ]
+    }
+  },
+  "plate_03_coldplate_manifold": {
+    "plate_id": "plate_03_coldplate_manifold",
+    "filename": "plate_03_coldplate_manifold.png",
+    "title_block": {
+      "part_number": "TH-60550-R1",
+      "revision": "A",
+      "material": "AL-3003",
+      "units": "mm"
+    },
+    "bom_rows": [
+      {
+        "balloon_id": 1,
+        "part_number": "TH-60550-R1",
+        "qty": 1,
+        "desc": "COLDPLATE BASE"
+      },
+      {
+        "balloon_id": 2,
+        "part_number": "FT-11902",
+        "qty": 2,
+        "desc": "COOLANT BARB"
+      },
+      {
+        "balloon_id": 3,
+        "part_number": "OR-44210-V",
+        "qty": 2,
+        "desc": "VITON O-RING"
+      },
+      {
+        "balloon_id": 4,
+        "part_number": "CV-60551",
+        "qty": 1,
+        "desc": "BRAZED TOP COVER"
+      }
+    ],
+    "balloons": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tolerances": [
+      {
+        "label": "flatness_tim",
+        "tolerance": "\u00b10.04 mm"
+      },
+      {
+        "label": "port_pitch",
+        "tolerance": "\u00b10.08 mm"
+      },
+      {
+        "label": "thread_axis",
+        "tolerance": "\u00b10.25 deg"
+      }
+    ],
+    "image_size": [
+      2400,
+      1600
+    ],
+    "regions": {
+      "balloon_view": [
+        56,
+        33,
+        675,
+        604
+      ],
+      "general_notes": [
+        700,
+        33,
+        950,
+        500
+      ],
+      "bom_table": [
+        56,
+        625,
+        475,
+        975
+      ],
+      "title_block": [
+        738,
+        625,
+        950,
+        975
+      ]
+    }
+  }
+}

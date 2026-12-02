@@ -1,0 +1,8 @@
+[package]
+name = "s1d-loopback"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Minimal zero-tokio single-inference-at-a-time loopback HTTP daemon for System-1 local LLM serving."
+
+[dependencies]

@@ -1,0 +1,11 @@
+{
+  "name": "baseline",
+  "ceiling": 2,
+  "min_hysteresis": 1,
+  "tau_conf": [1, 2, 2],
+  "tau_risk": [3, 2, 1],
+  "allow_mask_on_sensitive": true,
+  "fence_before_escalate": false,
+  "abstain_below_conf_on_internal": false,
+  "prefer_local_for_internal": false
+}

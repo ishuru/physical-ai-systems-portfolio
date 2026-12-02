@@ -1,0 +1,6 @@
+[workspace]
+members = [
+  "crates/pacer-core",
+  "crates/s1d-loopback",
+]
+resolver = "2"

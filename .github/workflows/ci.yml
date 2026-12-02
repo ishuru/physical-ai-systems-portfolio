@@ -1,0 +1,40 @@
+name: Portfolio CI and SLA Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip z3-solver pillow numpy
+
+      - name: Verify clang is available
+        run: clang --version
+
+      - name: Run unified verification and privacy gate
+        run: python3 run_portfolio_verify.py
+
+      - name: Enforce SLA floors
+        run: python3 sla_gate.py
+
+      - name: Run SLA regression tests
+        run: python3 -m unittest discover -s tests -v
