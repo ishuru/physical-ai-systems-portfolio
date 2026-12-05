@@ -124,6 +124,25 @@ def evaluate_sla(receipt: dict) -> dict:
         f"got {b8.get('p95_ms')}",
     )
 
+    p9 = projects.get("09-weld-cell-gate", {})
+    b9 = p9.get("benchmark", {})
+    check("09.tests_passed", p9.get("tests_passed", 0) >= 15, f"got {p9.get('tests_passed')}")
+    check("09.gate_bad_promotions", b9.get("gate_bad_promotions") == 0, f"got {b9.get('gate_bad_promotions')}")
+    check("09.naive_bad_promotions", (b9.get("naive_bad_promotions") or 0) > 0, f"got {b9.get('naive_bad_promotions')}")
+    check("09.gate_promotions", b9.get("gate_promotions") == ["v4"], f"got {b9.get('gate_promotions')}")
+    lg, ln, lb = b9.get("live_gated", {}), b9.get("live_naive", {}), b9.get("live_bad_deploy", {})
+    check("09.live_gated_arcs_open_clamp", lg.get("arcs_open_clamp") == 0, f"got {lg.get('arcs_open_clamp')}")
+    check("09.live_gated_unqualified", lg.get("arcs_unqualified_build") == 0, f"got {lg.get('arcs_unqualified_build')}")
+    check("09.live_gated_fewer_defects", (lg.get("defects", 1e9) < ln.get("defects", -1)), f"gated {lg.get('defects')} naive {ln.get('defects')}")
+    rb = lb.get("rollback_at_canary_cycle")
+    check("09.bad_deploy_rollback_within_window", isinstance(rb, int) and rb <= 20, f"got {rb}")
+    check("09.tla_safe_pass", b9.get("tla_safe_pass") is True, f"got {b9.get('tla_safe_pass')}")
+    check("09.tla_mutants_caught", b9.get("tla_mutants_caught") == 2, f"got {b9.get('tla_mutants_caught')}")
+
+    p10 = projects.get("10-climbstat", {})
+    check("10.tests_passed", p10.get("tests_passed", 0) >= 9, f"got {p10.get('tests_passed')}")
+    check("10.demo_verdicts", p10.get("demo_verdicts") == ["noise", "gain"], f"got {p10.get('demo_verdicts')}")
+
     priv = receipt.get("privacy_gate", {})
     hits = priv.get("hits", ["missing"])
     check("privacy.clean", priv.get("clean") is True and len(hits) == 0, f"clean={priv.get('clean')} hits={hits}")

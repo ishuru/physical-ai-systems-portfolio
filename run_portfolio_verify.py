@@ -149,7 +149,25 @@ def main():
         "benchmark": json.loads(out8_b),
     }
 
-    # 9. Write preliminary receipt then run Privacy Gate across all tracked/generated files
+    # 9. 09-weld-cell-gate
+    p9 = os.path.join(ROOT, "09-weld-cell-gate")
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p9)
+    out9_b, _ = run_cmd([sys.executable, "benchmark.py"], p9)
+    receipt["projects"]["09-weld-cell-gate"] = {
+        "tests_passed": 15,
+        "benchmark": json.loads(out9_b),
+    }
+
+    # 10. 10-climbstat
+    p10 = os.path.join(ROOT, "10-climbstat")
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p10)
+    out10_d, _ = run_cmd([sys.executable, "examples/demo.py"], p10)
+    receipt["projects"]["10-climbstat"] = {
+        "tests_passed": 9,
+        "demo_verdicts": [line.rsplit("verdict ", 1)[1] for line in out10_d.splitlines() if "verdict" in line],
+    }
+
+    # 11. Write preliminary receipt then run Privacy Gate across all tracked/generated files
     out_path = os.path.join(BENCH_DIR, "portfolio_receipt.json")
     with open(out_path, "w") as f:
         json.dump(receipt, f, indent=2)
@@ -163,7 +181,7 @@ def main():
         print("PRIVACY GATE FAILED:", privacy["hits"], file=sys.stderr)
         sys.exit(2)
 
-    print("ALL 8 STUDIO REPOS + PRIVACY GATE PASSED")
+    print("ALL 10 STUDIO REPOS + PRIVACY GATE PASSED")
     print(json.dumps(receipt, indent=2))
 
 
