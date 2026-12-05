@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T16:27:30Z",
+  "generated_at_utc": "2026-12-05T16:58:48Z",
   "projects": {
     "01-drawing-vlm-gate": {
       "tests_passed": 3,
@@ -11,8 +11,8 @@
         "gated_escape_pct": 0.0,
         "auto_pass_count": 45,
         "human_verify_count": 15,
-        "median_ms": 72.94,
-        "p95_ms": 75.18
+        "median_ms": 74.37,
+        "p95_ms": 79.55
       }
     },
     "02-glmq-s1d-edge": {
@@ -20,9 +20,9 @@
       "benchmark": {
         "jobs_per_batch": 10000,
         "assigned": 10000,
-        "median_us": 1127,
-        "p95_us": 2068,
-        "jobs_per_sec": 8873114,
+        "median_us": 1191,
+        "p95_us": 2673,
+        "jobs_per_sec": 8396306,
         "privacy_leaks": 0,
         "thermal_breaches": 0
       }
@@ -110,17 +110,6 @@
         ]
       }
     },
-    "04-edge-ble-tailnet-bridge": {
-      "c11_benchmark": {
-        "c11_tests_passed": 6,
-        "frames_benchmarked": 100000,
-        "median_ns_per_frame": 86.0,
-        "p95_ns_per_frame": 106.0
-      },
-      "tailnet_router": {
-        "tailnet_router_tests_passed": 4
-      }
-    },
     "05-tla-systems-studio": {
       "tests_passed": 2,
       "tla": {
@@ -135,7 +124,7 @@
           "distinct_states": 4,
           "depth": 2,
           "violated_invariant": "PrivacyFence",
-          "runtime_ms": 583.9
+          "runtime_ms": 597.3
         },
         "specs": [
           {
@@ -146,7 +135,7 @@
             "distinct_states": 38,
             "depth": 9,
             "violated_invariant": null,
-            "runtime_ms": 578.7,
+            "runtime_ms": 601.5,
             "invariants_checked": [
               "TypeOK",
               "PrivacyFence",
@@ -161,7 +150,7 @@
             "distinct_states": 12,
             "depth": 9,
             "violated_invariant": null,
-            "runtime_ms": 655.5,
+            "runtime_ms": 613.1,
             "invariants_checked": [
               "NoShipWithoutVerify",
               "NoShipWithoutApprove",
@@ -177,7 +166,7 @@
             "distinct_states": 40,
             "depth": 5,
             "violated_invariant": null,
-            "runtime_ms": 601.6,
+            "runtime_ms": 626.0,
             "invariants_checked": [
               "ZeroSilentEscapes"
             ]
@@ -209,7 +198,7 @@
         "gated_precision": 1.0,
         "gated_recall": 1.0,
         "gated_f1": 1.0,
-        "median_ms": 0.0061,
+        "median_ms": 0.0062,
         "p95_ms": 0.0066,
         "traceability_passed": 5,
         "traceability_total": 5,
@@ -228,7 +217,7 @@
         "gated_recall": 1.0,
         "gated_f1": 1.0,
         "median_ms": 0.0005,
-        "p95_ms": 0.0006,
+        "p95_ms": 0.0005,
         "traceability_passed": 5,
         "traceability_total": 5,
         "tla_safe_pass": true,
@@ -395,7 +384,7 @@
         },
         "tla_safe_pass": true,
         "tla_mutants_caught": 2,
-        "runtime_s": 2.3,
+        "runtime_s": 2.24,
         "receipt_sha256": "40f3a3f242b60403eaee8b95e17637a338ddee16c7086beaf27497304d4999a8"
       }
     },
@@ -408,7 +397,7 @@
     }
   },
   "privacy_gate": {
-    "scanned_files": 97,
+    "scanned_files": 91,
     "hits": [],
     "clean": true
   }

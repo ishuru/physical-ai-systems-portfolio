@@ -90,28 +90,6 @@ def main():
         "hill_climb": json.loads(out3_h),
     }
 
-    # 4. 04-edge-ble-tailnet-bridge
-    p4 = os.path.join(ROOT, "04-edge-ble-tailnet-bridge")
-    build4 = os.path.join(p4, "build")
-    os.makedirs(build4, exist_ok=True)
-    bin4 = os.path.join(build4, "test_edge_protocol")
-    run_cmd(
-        [
-            "clang", "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2",
-            "firmware/src/edge_protocol.c", "firmware/tests/test_edge_protocol.c",
-            "-o", bin4,
-        ],
-        p4,
-    )
-    out4_c, _ = run_cmd([bin4], p4)
-    out4_n, _ = run_cmd(["node", "edge-bridge/test_tailnet_router.mjs"], p4)
-    c_metrics = json.loads(out4_c.splitlines()[-1])
-    n_metrics = json.loads(out4_n.splitlines()[-1])
-    receipt["projects"]["04-edge-ble-tailnet-bridge"] = {
-        "c11_benchmark": c_metrics,
-        "tailnet_router": n_metrics,
-    }
-
     # 5. 05-tla-systems-studio
     p5 = os.path.join(ROOT, "05-tla-systems-studio")
     run_cmd([sys.executable, "-m", "unittest", "tests/test_tla_studio.py", "-v"], p5)
@@ -181,7 +159,7 @@ def main():
         print("PRIVACY GATE FAILED:", privacy["hits"], file=sys.stderr)
         sys.exit(2)
 
-    print("ALL 10 STUDIO REPOS + PRIVACY GATE PASSED")
+    print("ALL 9 STUDIO REPOS + PRIVACY GATE PASSED")
     print(json.dumps(receipt, indent=2))
 
 

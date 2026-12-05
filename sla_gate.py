@@ -60,21 +60,6 @@ def evaluate_sla(receipt: dict) -> dict:
     check("03.tuned_privacy_leaks", tuned.get("privacy_leaks") == 0, f"got {tuned.get('privacy_leaks')}")
     check("03.tuned_all_5_floors", tuned.get("all_5_floors_pass") is True, f"got {tuned.get('all_5_floors_pass')}")
 
-    p4 = projects.get("04-edge-ble-tailnet-bridge", {})
-    c4 = p4.get("c11_benchmark", {})
-    n4 = p4.get("tailnet_router", {})
-    check("04.c11_tests_passed", c4.get("c11_tests_passed", 0) >= 6, f"got {c4.get('c11_tests_passed')}")
-    check(
-        "04.p95_ns_per_frame",
-        isinstance(c4.get("p95_ns_per_frame"), (int, float)) and c4["p95_ns_per_frame"] <= 150.0,
-        f"got {c4.get('p95_ns_per_frame')}",
-    )
-    check(
-        "04.tailnet_router_tests_passed",
-        n4.get("tailnet_router_tests_passed", 0) >= 4,
-        f"got {n4.get('tailnet_router_tests_passed')}",
-    )
-
     p5 = projects.get("05-tla-systems-studio", {})
     t5 = p5.get("tla", {})
     check("05.tests_passed", p5.get("tests_passed", 0) >= 2, f"got {p5.get('tests_passed')}")

@@ -16,19 +16,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Node 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
       - name: Install Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Python dependencies
         run: python3 -m pip install --upgrade pip z3-solver pillow numpy
-
-      - name: Verify clang is available
-        run: clang --version
 
       - name: Run unified verification and privacy gate
         run: python3 run_portfolio_verify.py
