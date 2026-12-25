@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -lt 1 ]; then
+  echo "Usage: tla-check <spec.tla>" >&2
+  exit 2
+fi
+
+SPEC_ABS="$(realpath "$1")"
+SPEC_DIR="$(dirname "$SPEC_ABS")"
+SPEC_BASE="$(basename "$SPEC_ABS")"
+CFG_BASE="${SPEC_BASE%.tla}.cfg"
+JAR="${TLA2TOOLS_JAR:-$HOME/.local/share/tla/tla2tools.jar}"
+
+if [ ! -f "$JAR" ]; then
+  echo "Missing TLA+ jar at $JAR" >&2
+  exit 2
+fi
+
+if [ ! -f "$SPEC_DIR/$CFG_BASE" ]; then
+  echo "Missing TLA+ config at $SPEC_DIR/$CFG_BASE" >&2
+  exit 2
+fi
+
+TMPDIR_TLC="$(mktemp -d)"
+trap 'rm -rf "$TMPDIR_TLC"' EXIT
+
+cd "$SPEC_DIR"
+exec java -XX:+UseParallelGC -cp "$JAR" tlc2.TLC \
+  -workers 1 -cleanup -metadir "$TMPDIR_TLC" \
+  -config "$CFG_BASE" "$SPEC_BASE"
