@@ -32,6 +32,7 @@ def resolve_tlc_cmd(tla_file: str, cfg_file: str, metadir: str) -> list[str]:
         "-workers",
         "1",
         "-cleanup",
+        "-noGenerateSpecTE",
         "-metadir",
         metadir,
         "-config",

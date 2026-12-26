@@ -1,8 +1,24 @@
 # Clean-Room Physical AI & Distributed Systems Portfolio
 
+[![Portfolio CI and SLA Gate](https://github.com/ishuru/physical-ai-systems-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ishuru/physical-ai-systems-portfolio/actions/workflows/ci.yml)
+
 **Author:** Sabarish Duvvuru (`@ishuru` · https://github.com/ishuru)
 
 Nine self-contained, zero-confidentiality reference implementations demonstrating production patterns across VLM engineering-drawing verification, Rust heterogeneous multi-agent scheduling + local System-1 inference, Z3 SMT + Lean 4 formal policy verification, TLA+ system loops, fail-closed Vision-to-PLC robotic interlocks, EV inverter CAN/DBC HIL telemetry replay, 130 kW AI rack liquid-cooling + 800V DC safety verification, a weld-cell release gate with canary rollback, and sealed-holdout eval statistics.
+
+## Verification Matrix
+
+| Studio | Stack | Proof / Gate | Hard SLA Floor |
+| --- | --- | --- | --- |
+| `01-drawing-vlm-gate` | Python 3, Pillow, NumPy | Layout-agnostic `box_2d` grounding & BOM reconciliation | `0` gated escapes, `p95 <= 250 ms` |
+| `02-glmq-s1d-edge` | Pure Rust `std` workspace | Quota-paced router + `s1d-loopback` privacy/thermal fence | `0` leaks, `0` breaches, `>= 5M jobs/s` |
+| `03-formal-agent-gate` | Python 3, Z3 SMT, Lean 4 | 7 routing invariants, 2 mutants, 144-cell Lean parity | `7/7 unsat`, `2/2` caught, `100%` holdout |
+| `05-tla-systems-studio` | TLA+ TLC (`v1.8.0`) | 3 verified system loops + `AgentRouterBuggy` mutant | `3/3` pass, mutant violated |
+| `06-robotic-vision-plc-interlock` | Python 3, TLA+ TLC | Fail-closed Vision-to-PLC interlock + `ZeroCollision` proof | `0` collision escapes, `p95 < 5 ms` |
+| `07-hil-telemetry-replay-gate` | Python 3, TLA+ TLC, Docker | CAN/DBC (`0x100`/`0x101`) CRC-8 + `<= 20 ms` watchdog | `0` fault escapes, `p95 < 5 ms` |
+| `08-dc-800v-liquid-cooling-gate` | Python 3, TLA+ TLC, Docker | 130 kW CDU hydraulic + 800V DC bus safety gate | `0` fault escapes, `p95 < 5 ms` |
+| `09-weld-cell-gate` | Python 3 stdlib, TLA+ TLC | Sealed production gate, canary rollback, 06 interlock | `0` bad promotions, rollback `<= 20` |
+| `10-climbstat` | Python 3 stdlib | Hash split, open-once holdout, paired bootstrap verdict | `9+` tests, `["noise", "gain"]` demo |
 
 ## Projects
 
@@ -18,8 +34,11 @@ Nine self-contained, zero-confidentiality reference implementations demonstratin
 
 ## Verify All 9 Flagships + Privacy Gate + SLA Gate
 
+Prerequisites: Python 3.12 (`z3-solver`, `pillow`, `numpy`), Rust stable toolchain, and Java 21.
+
 ```bash
-make all
+make setup-tla   # installs and SHA-256 verifies tla2tools.jar v1.8.0 into ~/.local/share/tla/
+make all         # runs all 9 studios + privacy gate, SLA gate, and SLA regression tests
 ```
 
-Outputs verified benchmarks and SHA-256 receipts to `benchmarks/portfolio_receipt.json`.
+Outputs verified benchmarks and SHA-256 receipts to `benchmarks/portfolio_receipt.json`. `run_portfolio_verify.py` automatically prepends `scripts/` to `PATH` so `scripts/tla-check` is resolved without manual shell setup, and TLC runs with `-noGenerateSpecTE` so no trace files clutter the working tree.
