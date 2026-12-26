@@ -135,9 +135,46 @@ def evaluate_sla(receipt: dict) -> dict:
     return {"sla_pass": len(failures) == 0, "checks": checks, "failures": failures}
 
 
+def render_markdown_summary(verdict: dict, receipt: dict) -> str:
+    """Render a compact Markdown summary suitable for GitHub Actions job summaries."""
+    checks = verdict.get("checks", [])
+    passed_count = sum(1 for c in checks if c.get("passed"))
+    total_count = len(checks)
+    status = "PASS" if verdict.get("sla_pass") else "FAIL"
+    lines = [
+        f"## Portfolio SLA Gate: {status}",
+        "",
+        f"**Checks:** {passed_count}/{total_count} passed",
+        "",
+        "| Suite | Status | Passed |",
+        "| --- | --- | --- |",
+    ]
+    groups: dict[str, list[dict]] = {}
+    for chk in checks:
+        prefix = chk.get("name", "other").split(".", 1)[0]
+        groups.setdefault(prefix, []).append(chk)
+
+    for prefix, items in groups.items():
+        grp_pass = sum(1 for c in items if c.get("passed"))
+        grp_ok = "PASS" if grp_pass == len(items) else "FAIL"
+        lines.append(f"| `{prefix}` | {grp_ok} | {grp_pass}/{len(items)} |")
+
+    failures = verdict.get("failures", [])
+    if failures:
+        lines.extend(["", "### Failures", ""])
+        for msg in failures:
+            lines.append(f"- `{msg}`")
+
+    gen_at = receipt.get("generated_at_utc")
+    if gen_at:
+        lines.extend(["", f"_Receipt generated at `{gen_at}`_"])
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Verify portfolio benchmarks against hard SLA floors.")
     parser.add_argument("--receipt", default=DEFAULT_RECEIPT, help="Path to portfolio_receipt.json")
+    parser.add_argument("--step-summary", default=None, help="Optional path to append Markdown summary")
     args = parser.parse_args(argv)
 
     with open(args.receipt, "r", encoding="utf-8") as f:
@@ -145,6 +182,9 @@ def main(argv=None) -> int:
 
     verdict = evaluate_sla(receipt)
     print(json.dumps(verdict, indent=2))
+    if args.step_summary:
+        with open(args.step_summary, "a", encoding="utf-8") as sf:
+            sf.write(render_markdown_summary(verdict, receipt) + "\n")
     return 0 if verdict["sla_pass"] else 1
 
 

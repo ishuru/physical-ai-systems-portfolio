@@ -57,7 +57,23 @@ def check_clean_room_privacy() -> dict:
     return {"scanned_files": scanned_files, "hits": hits, "clean": len(hits) == 0}
 
 
+def parse_unittest_count(out: str, err: str) -> int:
+    combined = out + "\n" + err
+    m = re.search(r"Ran (\d+) tests? in", combined)
+    if not m:
+        raise RuntimeError(f"Could not parse unittest count from output:\n{combined}")
+    count = int(m.group(1))
+    if count <= 0:
+        raise RuntimeError(f"Expected positive unittest count, got {count}")
+    return count
+
+
 def main():
+    scripts_dir = os.path.join(ROOT, "scripts")
+    path_parts = os.environ.get("PATH", "").split(os.pathsep) if os.environ.get("PATH") else []
+    if scripts_dir not in path_parts:
+        os.environ["PATH"] = os.pathsep.join([scripts_dir, *path_parts])
+
     os.makedirs(BENCH_DIR, exist_ok=True)
     receipt = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -66,11 +82,11 @@ def main():
 
     # 1. 01-drawing-vlm-gate
     p1 = os.path.join(ROOT, "01-drawing-vlm-gate")
-    _, err1 = run_cmd([sys.executable, "-m", "unittest", "tests/test_drawing_gate.py", "-v"], p1)
+    out1_t, err1_t = run_cmd([sys.executable, "-m", "unittest", "tests/test_drawing_gate.py", "-v"], p1)
     out1_b, _ = run_cmd([sys.executable, "benchmark.py"], p1)
     b1 = json.loads(out1_b)
     receipt["projects"]["01-drawing-vlm-gate"] = {
-        "tests_passed": 3,
+        "tests_passed": parse_unittest_count(out1_t, err1_t),
         "benchmark": b1,
     }
 
@@ -88,67 +104,67 @@ def main():
 
     # 3. 03-formal-agent-gate
     p3 = os.path.join(ROOT, "03-formal-agent-gate")
-    run_cmd([sys.executable, "-m", "unittest", "tests/test_formal_gate.py", "-v"], p3)
+    out3_t, err3_t = run_cmd([sys.executable, "-m", "unittest", "tests/test_formal_gate.py", "-v"], p3)
     out3_f, _ = run_cmd([sys.executable, "formal_verify.py"], p3)
     out3_h, _ = run_cmd([sys.executable, "eval_hill_climb.py"], p3)
     receipt["projects"]["03-formal-agent-gate"] = {
-        "tests_passed": 2,
+        "tests_passed": parse_unittest_count(out3_t, err3_t),
         "formal": json.loads(out3_f),
         "hill_climb": json.loads(out3_h),
     }
 
     # 5. 05-tla-systems-studio
     p5 = os.path.join(ROOT, "05-tla-systems-studio")
-    run_cmd([sys.executable, "-m", "unittest", "tests/test_tla_studio.py", "-v"], p5)
+    out5_t_u, err5_t_u = run_cmd([sys.executable, "-m", "unittest", "tests/test_tla_studio.py", "-v"], p5)
     out5_t, _ = run_cmd([sys.executable, "verify_tla.py"], p5)
     t5 = json.loads(out5_t)
     receipt["projects"]["05-tla-systems-studio"] = {
-        "tests_passed": 2,
+        "tests_passed": parse_unittest_count(out5_t_u, err5_t_u),
         "tla": t5,
     }
 
     # 6. 06-robotic-vision-plc-interlock
     p6 = os.path.join(ROOT, "06-robotic-vision-plc-interlock")
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p6)
+    out6_t, err6_t = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p6)
     out6_b, _ = run_cmd([sys.executable, "benchmark.py"], p6)
     receipt["projects"]["06-robotic-vision-plc-interlock"] = {
-        "tests_passed": 4,
+        "tests_passed": parse_unittest_count(out6_t, err6_t),
         "benchmark": json.loads(out6_b),
     }
 
     # 7. 07-hil-telemetry-replay-gate
     p7 = os.path.join(ROOT, "07-hil-telemetry-replay-gate")
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p7)
+    out7_t, err7_t = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p7)
     out7_b, _ = run_cmd([sys.executable, "benchmark.py"], p7)
     receipt["projects"]["07-hil-telemetry-replay-gate"] = {
-        "tests_passed": 5,
+        "tests_passed": parse_unittest_count(out7_t, err7_t),
         "benchmark": json.loads(out7_b),
     }
 
     # 8. 08-dc-800v-liquid-cooling-gate
     p8 = os.path.join(ROOT, "08-dc-800v-liquid-cooling-gate")
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p8)
+    out8_t, err8_t = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p8)
     out8_b, _ = run_cmd([sys.executable, "benchmark.py"], p8)
     receipt["projects"]["08-dc-800v-liquid-cooling-gate"] = {
-        "tests_passed": 5,
+        "tests_passed": parse_unittest_count(out8_t, err8_t),
         "benchmark": json.loads(out8_b),
     }
 
     # 9. 09-weld-cell-gate
     p9 = os.path.join(ROOT, "09-weld-cell-gate")
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p9)
+    out9_t, err9_t = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p9)
     out9_b, _ = run_cmd([sys.executable, "benchmark.py"], p9)
     receipt["projects"]["09-weld-cell-gate"] = {
-        "tests_passed": 15,
+        "tests_passed": parse_unittest_count(out9_t, err9_t),
         "benchmark": json.loads(out9_b),
     }
 
     # 10. 10-climbstat
     p10 = os.path.join(ROOT, "10-climbstat")
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p10)
+    out10_t, err10_t = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], p10)
     out10_d, _ = run_cmd([sys.executable, "examples/demo.py"], p10)
     receipt["projects"]["10-climbstat"] = {
-        "tests_passed": 9,
+        "tests_passed": parse_unittest_count(out10_t, err10_t),
         "demo_verdicts": [line.rsplit("verdict ", 1)[1] for line in out10_d.splitlines() if "verdict" in line],
     }
 

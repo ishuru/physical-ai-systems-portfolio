@@ -27,5 +27,5 @@ trap 'rm -rf "$TMPDIR_TLC"' EXIT
 
 cd "$SPEC_DIR"
 exec java -XX:+UseParallelGC -cp "$JAR" tlc2.TLC \
-  -workers 1 -cleanup -metadir "$TMPDIR_TLC" \
+  -workers 1 -cleanup -noGenerateSpecTE -metadir "$TMPDIR_TLC" \
   -config "$CFG_BASE" "$SPEC_BASE"

@@ -5,7 +5,7 @@ import json
 import os
 import unittest
 
-from sla_gate import DEFAULT_RECEIPT, evaluate_sla
+from sla_gate import DEFAULT_RECEIPT, evaluate_sla, render_markdown_summary
 
 
 class TestSlaGate(unittest.TestCase):
@@ -73,6 +73,45 @@ class TestSlaGate(unittest.TestCase):
         verdict = evaluate_sla(mutated)
         self.assertFalse(verdict["sla_pass"])
         self.assertTrue(any("08.gated_fault_escapes" in msg for msg in verdict["failures"]))
+
+    def test_studio_09_bad_promotion_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["09-weld-cell-gate"]["benchmark"]["gate_bad_promotions"] = 1
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("09.gate_bad_promotions" in msg for msg in verdict["failures"]))
+
+    def test_studio_09_missed_tla_mutant_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["09-weld-cell-gate"]["benchmark"]["tla_mutants_caught"] = 1
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("09.tla_mutants_caught" in msg for msg in verdict["failures"]))
+
+    def test_studio_09_slow_rollback_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["09-weld-cell-gate"]["benchmark"]["live_bad_deploy"]["rollback_at_canary_cycle"] = 25
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("09.bad_deploy_rollback_within_window" in msg for msg in verdict["failures"]))
+
+    def test_studio_10_verdict_mismatch_fails_sla(self) -> None:
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["10-climbstat"]["demo_verdicts"] = ["gain", "gain"]
+        verdict = evaluate_sla(mutated)
+        self.assertFalse(verdict["sla_pass"])
+        self.assertTrue(any("10.demo_verdicts" in msg for msg in verdict["failures"]))
+
+    def test_markdown_summary_renders_pass_and_fail(self) -> None:
+        ok_summary = render_markdown_summary(evaluate_sla(self.receipt), self.receipt)
+        self.assertIn("## Portfolio SLA Gate: PASS", ok_summary)
+        self.assertNotIn("### Failures", ok_summary)
+
+        mutated = copy.deepcopy(self.receipt)
+        mutated["projects"]["10-climbstat"]["demo_verdicts"] = ["loss", "gain"]
+        fail_summary = render_markdown_summary(evaluate_sla(mutated), mutated)
+        self.assertIn("## Portfolio SLA Gate: FAIL", fail_summary)
+        self.assertIn("10.demo_verdicts", fail_summary)
 
 
 if __name__ == "__main__":
