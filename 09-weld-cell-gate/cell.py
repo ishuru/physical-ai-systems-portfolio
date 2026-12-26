@@ -12,6 +12,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import random
+import sys
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -19,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location(
     "interlock06", os.path.join(HERE, "..", "06-robotic-vision-plc-interlock", "interlock.py"))
 interlock06 = importlib.util.module_from_spec(_spec)
+sys.modules["interlock06"] = interlock06
 _spec.loader.exec_module(interlock06)
 SensorFrame = interlock06.SensorFrame
 

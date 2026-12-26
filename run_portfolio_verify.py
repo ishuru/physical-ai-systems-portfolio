@@ -12,7 +12,14 @@ BENCH_DIR = os.path.join(ROOT, "benchmarks")
 
 
 def run_cmd(cmd, cwd):
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=True)
+    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        print(f"Command failed (exit {proc.returncode}): {cmd} (cwd={cwd})", file=sys.stderr)
+        if proc.stdout:
+            print(f"--- stdout ---\n{proc.stdout.rstrip()}", file=sys.stderr)
+        if proc.stderr:
+            print(f"--- stderr ---\n{proc.stderr.rstrip()}", file=sys.stderr)
+        raise subprocess.CalledProcessError(proc.returncode, cmd, proc.stdout, proc.stderr)
     return proc.stdout.strip(), proc.stderr.strip()
 
 
